@@ -282,7 +282,7 @@ class HybridBattery extends Inverter {
 						invalidValues: [0xFFFFFFFF],
 					});
 					if( epsEnergyTotal !== null ) {
-						this.setValueWithCatch('meter_power.eps_total', Math.abs(epsEnergyTotal));
+						this.setLifetimeValueWithCatch('meter_power.eps_total', Math.abs(epsEnergyTotal));
 					}
 
 					this.setAvailable().catch( this.onError.bind( this ) );

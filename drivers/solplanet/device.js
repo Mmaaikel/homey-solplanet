@@ -218,7 +218,7 @@ class SolPlanet extends Inverter {
 					this.homey.log( `Total production energy is: ${ totalProductionEnergy }kWh` );
 
 					if( totalProductionEnergy !== null ) {
-						this.setValueWithCatch("meter_power", totalProductionEnergy);
+						this.setLifetimeValueWithCatch("meter_power", totalProductionEnergy);
 					}
 
 					// The battery keeps working while the inverter is not producing

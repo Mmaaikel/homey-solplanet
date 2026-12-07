@@ -199,7 +199,7 @@ class HybridSolar extends Inverter {
 					if( solarEnergyTotalValue !== null ) {
 						const solarEnergyTotal = Math.abs(solarEnergyTotalValue);
 						this.homey.log( `Solar energy total is: ${ solarEnergyTotal }kWh` );
-						this.setValueWithCatch('meter_power.solar_total', solarEnergyTotal);
+						this.setLifetimeValueWithCatch('meter_power.solar_total', solarEnergyTotal);
 					}
 
 					// Reset the checks failed
@@ -360,7 +360,7 @@ class HybridSolar extends Inverter {
 				this.homey.log( `Grid import total is: ${ gridImportTotal }kWh` );
 
 				if( gridImportTotal !== null ) {
-					this.setValueWithCatch("meter_power.grid_import_total", gridImportTotal);
+					this.setLifetimeValueWithCatch("meter_power.grid_import_total", gridImportTotal);
 				}
 
 				// Grid export total (kWh) - oet is in 0.1 kWh
@@ -372,7 +372,7 @@ class HybridSolar extends Inverter {
 				this.homey.log( `Grid export total is: ${ gridExportTotal }kWh` );
 
 				if( gridExportTotal !== null ) {
-					this.setValueWithCatch("meter_power.grid_export_total", gridExportTotal);
+					this.setLifetimeValueWithCatch("meter_power.grid_export_total", gridExportTotal);
 				}
 			}
 		} catch (err) {
