@@ -46,6 +46,8 @@
     }
   ],
   "conditions": [
+    { "id": "battery_power_is_on", "title": { "en": "Battery is switched on", "nl": "Batterij staat aan" }, "hint": { "en": "Reads the current setting from the dongle each time", "nl": "Leest de huidige instelling elke keer uit de dongle" } },
+    { "id": "battery_sleep_is_enabled", "title": { "en": "Battery sleep mode is enabled", "nl": "Slaapstand van batterij is ingeschakeld" }, "hint": { "en": "Reads the current setting from the dongle each time", "nl": "Leest de huidige instelling elke keer uit de dongle" } },
     {
       "id": "battery_above",
       "title": { "en": "Battery is above [[percentage]]%", "nl": "Batterij is boven [[percentage]]%" },
@@ -70,6 +72,80 @@
     { "id": "battery_is_online", "title": { "en": "Device is online", "nl": "Apparaat is online" } }
   ],
   "actions": [
+    {
+      "id": "battery_set_soc_min",
+      "title": { "en": "Set minimum battery charge", "nl": "Minimale batterijlading instellen" },
+      "titleFormatted": { "en": "Set minimum battery charge to [[percentage]]%", "nl": "Zet minimale batterijlading op [[percentage]]%" },
+      "hint": { "en": "Sets the minimum state of charge (5-100%). It must stay below the maximum. Needs a V2 dongle.", "nl": "Stelt de minimale laadtoestand in (5-100%). Moet lager blijven dan het maximum. Vereist een V2-dongle." },
+      "args": [
+        {
+          "type": "number",
+          "name": "percentage",
+          "title": { "en": "Percentage", "nl": "Percentage" },
+          "min": 5,
+          "max": 100,
+          "step": 1,
+          "placeholder": { "en": "20", "nl": "20" }
+        }
+      ]
+    },
+    {
+      "id": "battery_set_soc_max",
+      "title": { "en": "Set maximum battery charge", "nl": "Maximale batterijlading instellen" },
+      "titleFormatted": { "en": "Set maximum battery charge to [[percentage]]%", "nl": "Zet maximale batterijlading op [[percentage]]%" },
+      "hint": { "en": "Sets the maximum state of charge (10-100%). It must stay above the minimum. Needs a V2 dongle.", "nl": "Stelt de maximale laadtoestand in (10-100%). Moet hoger blijven dan het minimum. Vereist een V2-dongle." },
+      "args": [
+        {
+          "type": "number",
+          "name": "percentage",
+          "title": { "en": "Percentage", "nl": "Percentage" },
+          "min": 10,
+          "max": 100,
+          "step": 1,
+          "placeholder": { "en": "25", "nl": "25" }
+        }
+      ]
+    },
+    {
+      "id": "battery_set_power",
+      "title": { "en": "Set battery power", "nl": "Batterij aan- of uitzetten" },
+      "titleFormatted": { "en": "Turn battery [[state]]", "nl": "Zet batterij [[state]]" },
+      "hint": {
+        "en": "Switches the battery on, or shuts it down. Needs a V2 dongle and a battery that supports this.",
+        "nl": "Zet de batterij aan of schakelt hem uit. Vereist een V2-dongle en een batterij die dit ondersteunt."
+      },
+      "args": [
+        {
+          "type": "dropdown",
+          "name": "state",
+          "title": { "en": "State", "nl": "Status" },
+          "values": [
+            { "id": "on", "label": { "en": "on", "nl": "aan" } },
+            { "id": "off", "label": { "en": "off (shutdown)", "nl": "uit (afsluiten)" } }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "battery_set_sleep",
+      "title": { "en": "Set battery sleep mode", "nl": "Slaapstand batterij instellen" },
+      "titleFormatted": { "en": "Battery sleep mode [[state]]", "nl": "Slaapstand batterij [[state]]" },
+      "hint": {
+        "en": "Enables or disables the battery sleep mode. Needs a V2 dongle and a battery that supports this.",
+        "nl": "Schakelt de slaapstand van de batterij in of uit. Vereist een V2-dongle en een batterij die dit ondersteunt."
+      },
+      "args": [
+        {
+          "type": "dropdown",
+          "name": "state",
+          "title": { "en": "State", "nl": "Status" },
+          "values": [
+            { "id": "enabled", "label": { "en": "enabled", "nl": "ingeschakeld" } },
+            { "id": "disabled", "label": { "en": "disabled", "nl": "uitgeschakeld" } }
+          ]
+        }
+      ]
+    },
     { "id": "battery_refresh_data", "title": { "en": "Refresh data now", "nl": "Gegevens nu vernieuwen" } }
   ]
 }

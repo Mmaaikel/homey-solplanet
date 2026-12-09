@@ -97,6 +97,61 @@ class SolPlanet extends Homey.App {
 			});
 		}
 
+		for (const [cardId, key] of [['battery_set_soc_min', 'socMin'], ['battery_set_soc_max', 'socMax']]) {
+			this.homey.flow.getActionCard(cardId).registerRunListener(async args => {
+				const percentage = Number(args.percentage);
+				if (!Number.isInteger(percentage)) {
+					throw new Error('Enter a whole number percentage.');
+				}
+
+				await args.device.setBatterySocLimits({ [key]: percentage });
+				return true;
+			});
+		}
+
+		this.homey.flow.getActionCard('battery_set_power').registerRunListener(async args => {
+			if (args.state !== 'on' && args.state !== 'off') {
+				throw new Error('Choose on or off.');
+			}
+
+			await args.device.setBatteryPower(args.state === 'on');
+			return true;
+		});
+
+		this.homey.flow.getActionCard('battery_set_sleep').registerRunListener(async args => {
+			if (args.state !== 'enabled' && args.state !== 'disabled') {
+				throw new Error('Choose enabled or disabled.');
+			}
+
+			await args.device.setBatterySleep(args.state === 'enabled');
+			return true;
+		});
+
+		this.homey.flow.getConditionCard('battery_power_is_on').registerRunListener(async args => (
+			(await args.device.getBatterySettings()).powerOn
+		));
+
+		this.homey.flow.getConditionCard('battery_sleep_is_enabled').registerRunListener(async args => (
+			(await args.device.getBatterySettings()).sleepEnabled
+		));
+
+		for (const cardId of ['sol_inverter_is_on', 'hybrid_inverter_is_on']) {
+			this.homey.flow.getConditionCard(cardId).registerRunListener(async args => (
+				await args.device.getInverterPower()
+			));
+		}
+
+		for (const cardId of ['sol_set_inverter_power', 'hybrid_set_inverter_power']) {
+			this.homey.flow.getActionCard(cardId).registerRunListener(async args => {
+				if (args.state !== 'on' && args.state !== 'off') {
+					throw new Error('Choose on or off.');
+				}
+
+				await args.device.setInverterPower(args.state === 'on');
+				return true;
+			});
+		}
+
 		for (const cardId of ['sol_refresh_data', 'battery_refresh_data', 'hybrid_refresh_data']) {
 			this.homey.flow.getActionCard(cardId).registerRunListener(async args => {
 				await args.device.checkProduction();

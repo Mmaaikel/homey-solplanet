@@ -71,6 +71,7 @@
     }
   ],
   "conditions": [
+    { "id": "sol_inverter_is_on", "title": { "en": "Inverter is switched on", "nl": "Omvormer staat aan" }, "hint": { "en": "Reads the current setting from the dongle each time. Needs a V2 dongle.", "nl": "Leest de huidige instelling elke keer uit de dongle. Vereist een V2-dongle." } },
     {
       "id": "sol_battery_above",
       "title": { "en": "Battery is above [[percentage]]%", "nl": "Batterij is boven [[percentage]]%" },
@@ -102,6 +103,26 @@
     { "id": "is_online", "title": { "en": "Device is online", "nl": "Apparaat is online" } }
   ],
   "actions": [
+    {
+      "id": "sol_set_inverter_power",
+      "title": { "en": "Set inverter power", "nl": "Omvormer aan- of uitzetten" },
+      "titleFormatted": { "en": "Turn inverter [[state]]", "nl": "Zet omvormer [[state]]" },
+      "hint": {
+        "en": "Switches the inverter on or off. While it is off there is no solar production. Needs a V2 dongle.",
+        "nl": "Zet de omvormer aan of uit. Zolang hij uit staat is er geen zonne-opbrengst. Vereist een V2-dongle."
+      },
+      "args": [
+        {
+          "type": "dropdown",
+          "name": "state",
+          "title": { "en": "State", "nl": "Status" },
+          "values": [
+            { "id": "on", "label": { "en": "on", "nl": "aan" } },
+            { "id": "off", "label": { "en": "off", "nl": "uit" } }
+          ]
+        }
+      ]
+    },
     { "id": "sol_refresh_data", "title": { "en": "Refresh data now", "nl": "Gegevens nu vernieuwen" } }
   ]
 }
